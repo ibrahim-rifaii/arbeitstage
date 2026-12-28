@@ -1,0 +1,119 @@
+:root {
+  color-scheme: light;
+  --grund: #e8eef1; --flaeche: #fbfcfd; --linie: #d0dae0; --tinte: #16242e; --grau: #52636f;
+  --f1: #2563c9; --f2: #b8367f; --auf-firma: #fff;
+  --gruen: #2b8a57; --gelb: #d99a00; --rot: #c8322b;
+  --beide: linear-gradient(135deg, var(--f1) calc(50% - 1px), var(--flaeche) calc(50% - 1px), var(--flaeche) calc(50% + 1px), var(--f2) calc(50% + 1px));
+  --zahl: Bahnschrift, "DIN Alternate", "Roboto Condensed", system-ui, sans-serif;
+}
+/* Dunkle Werte stehen zweimal, weil light-dark() auf älteren iPhones fehlt */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-thema=hell]) {
+    color-scheme: dark;
+    --grund: #121a21; --flaeche: #1f2b35; --linie: #32414d; --tinte: #e6edf2; --grau: #9fb0bc;
+    --f1: #4c8bf0; --f2: #d65a9b; --auf-firma: #0d141a;
+    --gruen: #4cb87a; --gelb: #f2be3a; --rot: #f0635a;
+  }
+}
+:root[data-thema=dunkel] {
+  color-scheme: dark;
+  --grund: #121a21; --flaeche: #1f2b35; --linie: #32414d; --tinte: #e6edf2; --grau: #9fb0bc;
+  --f1: #4c8bf0; --f2: #d65a9b; --auf-firma: #0d141a;
+  --gruen: #4cb87a; --gelb: #f2be3a; --rot: #f0635a;
+}
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent }
+[hidden] { display: none !important }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+body { background: var(--grund); color: var(--tinte); font: 16px/1.4 system-ui, sans-serif; touch-action: manipulation; overscroll-behavior-y: none }
+main { max-width: 520px; margin: auto; padding: calc(12px + env(safe-area-inset-top)) 14px 16px }
+#app main { padding-bottom: calc(142px + env(safe-area-inset-bottom)) }
+button, input, select { font: inherit; color: inherit }
+button { border: 0; background: none; cursor: pointer }
+:focus-visible { outline: 3px solid var(--f1); outline-offset: 2px }
+h1, h2 { font-family: var(--zahl); font-weight: 600; line-height: 1.2 }
+h1 { font-size: 24px } h2 { font-size: 19px }
+.klein { color: var(--grau); font-size: 14px }
+.knopf { display: block; width: 100%; min-height: 52px; padding: 10px 16px; margin-top: 10px; border-radius: 12px; border: 1px solid var(--linie); background: var(--flaeche); font-weight: 600 }
+.knopf:active { background: var(--linie) }
+.haupt { background: var(--tinte); color: var(--grund); border-color: var(--tinte) }
+.haupt:active { background: var(--grau) }
+.gefahr { color: var(--rot) }
+.farbe { display: inline-block; flex: none; width: 16px; height: 16px; border-radius: 4px; vertical-align: -2px; margin-right: 8px }
+.f1 { background: var(--f1) } .f2 { background: var(--f2) } .f3 { background: var(--beide) }
+
+/* Stand */
+.ring { display: block; transform: rotate(-90deg) }
+.ring circle { fill: none; stroke-width: 20 }
+.bahn { stroke: var(--linie) }
+.fort { stroke: var(--ampel); transition: stroke .5s }
+.ring text { text-anchor: middle; fill: var(--tinte); font-family: var(--zahl); transform: rotate(90deg); transform-origin: 130px 130px }
+#zahl { font-size: 74px; font-weight: 600 } #von { font-size: 17px; fill: var(--grau) }
+.kopf { display: flex; align-items: center; gap: 16px; margin-bottom: 14px }
+.kopf .ring { width: 84px; flex: none } .kopf .ring circle { stroke-width: 28 }
+.stand { font: 600 22px/1.2 var(--zahl) }
+.rest { font: 600 18px/1.35 var(--zahl) }
+.ampel { display: flex; align-items: center; gap: 8px; color: var(--grau); font-size: 14px }
+.ampel::before { content: ""; flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--ampel) }
+.gross { text-align: center; margin-bottom: 14px } .gross .ring { width: 230px; margin: 10px auto } .gross .rest { font-size: 24px } .gross .ampel { justify-content: center }
+
+/* Kalender */
+.woche, #tage { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px }
+.woche { margin: 8px 0 4px; color: var(--grau); font-size: 13px; text-align: center }
+#tage button { position: relative; height: 50px; padding: 4px 2px; border-radius: 10px; background: var(--flaeche); display: flex; flex-direction: column; align-items: center; justify-content: space-between }
+#tage button:active { transform: scale(.94) }
+#tage .frei { background: none; box-shadow: inset 0 0 0 1px var(--linie) }
+#tage b { font: 600 17px/1.2 var(--zahl) }
+#tage span { font-size: 12px; font-weight: 700; line-height: 1.3 }
+#tage .f1 { background: var(--f1) } #tage .f2 { background: var(--f2) } #tage .f3 { background: var(--beide) }
+#tage .f1, #tage .f2, #tage .f3 { color: var(--auf-firma) }
+#tage .f3 { align-items: stretch } #tage .f3 b { text-align: left; padding-left: 7px } #tage .f3 span { text-align: right; padding-right: 5px }
+#tage .heute { outline: 2px solid var(--tinte); outline-offset: 1px }
+#tage .neu { animation: rein .3s ease-out }
+@keyframes rein { from { transform: scale(.85); opacity: .4 } }
+.punkt { display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--grau); box-shadow: 0 0 0 1.5px var(--flaeche) }
+.punkt.p1 { background: var(--f1) } .punkt.p2 { background: var(--f2) }
+#tage .punkt { position: absolute; top: 5px; right: 5px; width: 7px; height: 7px }
+#summe { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--linie) }
+#summe span { overflow-wrap: anywhere } #summe b { font: 600 19px var(--zahl) }
+#feiertage { list-style: none; padding: 0; margin: 8px 0 4px; color: var(--grau); font-size: 14px }
+#feiertage .punkt { margin-right: 8px }
+
+/* Jahr */
+dl { border-top: 1px solid var(--linie) }
+dl div { display: flex; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--linie) }
+dt { overflow-wrap: anywhere } dd { margin-left: auto; padding-left: 12px; font: 600 20px var(--zahl) }
+#prognose { margin: 14px 0 20px; color: var(--grau) }
+#balken { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); margin: 8px 0 12px }
+#balken button { display: flex; flex-direction: column; align-items: center; padding: 4px 0 8px; border-radius: 8px; font-size: 12px; color: var(--grau) }
+#balken button[aria-pressed=true] { background: var(--flaeche); color: var(--tinte); font-weight: 700 }
+.saeule { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; width: 100%; height: 126px; border-bottom: 1px solid var(--linie); margin-bottom: 4px }
+.saeule b { font: 600 13px var(--zahl); color: var(--tinte) }
+.saeule i { width: 17px; height: 0; transition: height .5s ease-out }
+
+/* Eingaben */
+label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px }
+input:not([type=file]), select { width: 62%; min-width: 0; min-height: 48px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--grau); background: var(--flaeche); font-size: 16px }
+section { padding: 10px 0 18px; border-bottom: 1px solid var(--linie); margin-bottom: 8px }
+section .klein { margin-top: 8px }
+fieldset { border: 0; padding: 0; margin-top: 20px } legend { font-weight: 600 }
+#start p { margin-top: 12px } .kasten { padding: 12px 14px; border-left: 4px solid var(--gelb); background: var(--flaeche) }
+
+/* Untere Leiste in Daumenreichweite */
+#unten { position: fixed; inset: auto 0 0 0; padding: 8px 14px calc(6px + env(safe-area-inset-bottom)); background: var(--grund); border-top: 1px solid var(--linie) }
+#blaettern, nav { display: grid; gap: 8px; max-width: 492px; margin: auto }
+#blaettern { grid-template-columns: 1fr 1fr; margin-bottom: 6px }
+#blaettern button { min-height: 50px; border-radius: 12px; background: var(--flaeche); border: 1px solid var(--linie); font-weight: 600 }
+#blaettern button:disabled { opacity: .35 }
+nav { grid-template-columns: repeat(3, 1fr) }
+nav button { min-height: 48px; color: var(--grau); border-radius: 12px; font-size: 15px }
+nav button[aria-current] { color: var(--tinte); font-weight: 700; box-shadow: inset 0 -3px var(--tinte); border-radius: 0 }
+
+/* Auswahl von unten */
+dialog { margin: auto auto 0; width: 100%; max-width: 520px; max-height: 92vh; border: 0; border-radius: 20px 20px 0 0; padding: 20px 16px calc(18px + env(safe-area-inset-bottom)); background: var(--grund); color: inherit }
+dialog::backdrop { background: rgba(10, 18, 24, .6) }
+dialog[open] { animation: hoch .22s ease-out }
+@keyframes hoch { from { transform: translateY(40px); opacity: 0 } }
+dialog .knopf { min-height: 58px; text-align: left; overflow-wrap: anywhere }
+#blattText { white-space: pre-line; color: var(--grau); margin-top: 4px }
+#meldung { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 14px; right: 14px; max-width: 492px; margin: auto; padding: 13px 16px; border-radius: 12px; background: var(--tinte); color: var(--grund); text-align: center }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }

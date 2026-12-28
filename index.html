@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<!-- Sperrt alle Verbindungen zu fremden Servern. connect-src 'none': die Seite selbst darf gar nichts senden. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e8eef1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121a21" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Arbeitstage">
+<title>Arbeitstage</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="app.css">
+<script src="pdf.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<main id="start" hidden>
+  <h1>Arbeitstage</h1>
+  <p id="installHinweis" class="kasten">Installiere die App am besten zuerst auf dem Home-Bildschirm und richte sie dann dort ein. Auf dem iPhone hat die installierte App einen eigenen Speicher.</p>
+  <p>Für welche Firmen arbeitest du? Alles, was du eingibst, bleibt auf diesem Gerät.</p>
+  <form id="startForm">
+    <fieldset><legend><i class="farbe f1"></i>Firma 1</legend>
+      <label>Name <input id="startFirma1" required maxlength="40" autocomplete="off"></label>
+      <label>Bundesland <select id="startLand1" required></select></label></fieldset>
+    <fieldset><legend><i class="farbe f2"></i>Firma 2</legend>
+      <label>Name <input id="startFirma2" required maxlength="40" autocomplete="off"></label>
+      <label>Bundesland <select id="startLand2" required></select></label></fieldset>
+    <p class="klein">Hast du die PC-App? Dann nimm dieselbe Reihenfolge: Firma 1 ist dort blau, Firma 2 pink.</p>
+    <button class="knopf haupt">App einrichten</button>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <main id="kalender">
+    <div class="kopf">
+      <svg viewBox="0 0 260 260" class="ring" aria-hidden="true"><circle class="bahn" cx="130" cy="130" r="115"/><circle class="fort" cx="130" cy="130" r="115"/></svg>
+      <div><p class="stand"></p><p class="rest"></p><p class="ampel"></p></div>
+    </div>
+    <h1 id="monat" aria-live="polite"></h1>
+    <div class="woche" aria-hidden="true"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div>
+    <div id="tage"></div>
+    <div id="summe"></div>
+    <ul id="feiertage" aria-label="Feiertage im Monat"></ul>
+    <button class="knopf" data-pdf>PDF erstellen</button>
+  </main>
+
+  <main id="jahresansicht" hidden>
+    <h1 id="jahr" aria-live="polite"></h1>
+    <div class="gross">
+      <svg viewBox="0 0 260 260" class="ring" role="img" id="ring"><circle class="bahn" cx="130" cy="130" r="115"/><circle class="fort" cx="130" cy="130" r="115"/><text id="zahl" x="130" y="148"></text><text id="von" x="130" y="178"></text></svg>
+      <p class="rest"></p><p class="ampel"></p>
+    </div>
+    <dl>
+      <div><i class="farbe f1"></i><dt class="name1"></dt><dd id="jahr1"></dd></div>
+      <div><i class="farbe f2"></i><dt class="name2"></dt><dd id="jahr2"></dd></div>
+      <div><i class="farbe f3"></i><dt>davon beide am selben Tag</dt><dd id="jahr3"></dd></div>
+    </dl>
+    <p id="prognose"></p>
+    <h2>Tage pro Monat</h2>
+    <div id="balken"></div>
+    <button class="knopf" data-pdf>PDF erstellen</button>
+  </main>
+
+  <main id="einstellungen" hidden>
+    <h1>Einstellungen</h1>
+    <section>
+      <label>Dein Name <input id="name" maxlength="60" autocomplete="off" placeholder="Steht oben im PDF"></label>
+      <label><span><i class="farbe f1"></i>Firma 1</span><input id="firma1" maxlength="40" autocomplete="off"></label>
+      <label>Bundesland <select id="land1"></select></label>
+      <label><span><i class="farbe f2"></i>Firma 2</span><input id="firma2" maxlength="40" autocomplete="off"></label>
+      <label>Bundesland <select id="land2"></select></label>
+      <p class="klein">Das Bundesland bestimmt die Feiertage. Es gelten nur landesweite Feiertage, regionale fehlen.</p>
+    </section>
+    <section>
+      <label>Limit in Tagen <input id="limit" type="number" inputmode="numeric" min="1" max="366" step="1"></label>
+      <p class="klein">Die Ampel wird 20 Tage vor dem Limit gelb und über dem Limit rot.</p>
+      <label>Darstellung <select id="thema"><option value="auto">Wie das Handy</option><option value="hell">Hell</option><option value="dunkel">Dunkel</option></select></label>
+    </section>
+    <section>
+      <h2>Sicherung</h2>
+      <p id="letzte"></p>
+      <button class="knopf" id="sichern">Sicherung speichern</button>
+      <button class="knopf" id="laden">Sicherung laden</button>
+      <input type="file" id="datei" accept=".json,.txt,application/json,text/plain,application/octet-stream" hidden>
+    </section>
+    <section>
+      <h2>Löschen</h2>
+      <button class="knopf gefahr" id="loeschen">Alle Einträge löschen</button>
+    </section>
+    <p class="klein">Alle Daten bleiben auf diesem Gerät. Die App sendet nichts.</p>
+  </main>
+
+  <div id="unten">
+    <div id="blaettern"><button id="zurueck"></button><button id="vor"></button></div>
+    <nav aria-label="Ansicht"><button data-ansicht="kalender">Kalender</button><button data-ansicht="jahresansicht">Jahr</button><button data-ansicht="einstellungen">Einstellungen</button></nav>
+  </div>
+</div>
+
+<dialog id="blatt" aria-labelledby="blattTitel"><form method="dialog"><h2 id="blattTitel"></h2><p id="blattText"></p><div id="blattKnoepfe"></div></form></dialog>
+<dialog id="pdfBlatt" aria-labelledby="pdfTitel"><form method="dialog">
+  <h2 id="pdfTitel">PDF erstellen</h2>
+  <label>Monat <select id="pdfMonat"></select></label>
+  <button class="knopf haupt" id="pdfEinMonat">Diesen Monat</button>
+  <button class="knopf haupt" id="pdfJahr"></button>
+  <button class="knopf">Abbrechen</button>
+</form></dialog>
+<div id="meldung" role="status" hidden></div>
+</body>
+</html>
